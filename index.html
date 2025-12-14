@@ -1,10 +1,2888 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>$Title$</title>
+  <title>Мой сайт</title>
+  <style>
+    /* Стили для логотипа */
+    #logo {
+      position: fixed; /* фиксируем в углу */
+      top: 10px;       /* отступ сверху */
+      left: 10px;      /* отступ слева */
+      width: 80px;     /* ширина логотипа */
+      height: auto;    /* высота пропорциональна */
+      z-index: 1000;   /* поверх всего */
+    }
+  </style>
 </head>
 <body>
-$END$
+</body>
+</html>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0a0e27;
+      min-height: 100vh;
+      color: #ffffff;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
+    }
+
+    /* Snowflakes */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 1em;
+      font-family: Arial;
+      text-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+      z-index: 1;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        top: -10%;
+        opacity: 0.8;
+      }
+      100% {
+        top: 100%;
+        opacity: 0.3;
+      }
+    }
+
+    /* Notifications */
+    .notifications-container {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 350px;
+    }
+
+    .notification {
+      background: rgba(20, 30, 50, 0.98);
+      border: 1px solid rgba(100, 255, 218, 0.3);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideIn 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .notification.success {
+      border-color: #51cf66;
+    }
+
+    .notification.error {
+      border-color: #ff6b6b;
+    }
+
+    .notification.info {
+      border-color: #64ffda;
+    }
+
+    .notification-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .notification.success .notification-icon {
+      color: #51cf66;
+    }
+
+    .notification.error .notification-icon {
+      color: #ff6b6b;
+    }
+
+    .notification.info .notification-icon {
+      color: #64ffda;
+    }
+
+    .notification-content {
+      flex: 1;
+    }
+
+    .notification-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #ccd6f6;
+    }
+
+    .notification-message {
+      font-size: 0.9rem;
+      color: rgba(204, 214, 246, 0.7);
+    }
+
+    .notification-close {
+      background: none;
+      border: none;
+      color: rgba(204, 214, 246, 0.5);
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 0;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+
+    .notification-close:hover {
+      color: #ccd6f6;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .header {
+      background: rgba(15, 20, 40, 0.98);
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #64ffda;
+      letter-spacing: 2px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .user-name {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #ccd6f6;
+    }
+
+    .logout-btn {
+      padding: 10px 24px;
+      background: transparent;
+      border: 1px solid rgba(255, 107, 107, 0.5);
+      color: #ff6b6b;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 107, 107, 0.1);
+      border-color: #ff6b6b;
+    }
+
+    .nav-tabs {
+      background: rgba(10, 15, 30, 0.95);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      padding: 0;
+      border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+      overflow-x: auto;
+      position: relative;
+      z-index: 99;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      padding: 16px 32px;
+      background: transparent;
+      border: none;
+      color: rgba(204, 214, 246, 0.6);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-bottom: 2px solid transparent;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: #64ffda;
+      background: rgba(100, 255, 218, 0.05);
+    }
+
+    .nav-tab.active {
+      color: #64ffda;
+      border-bottom-color: #64ffda;
+      background: rgba(100, 255, 218, 0.05);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 50px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-title {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 50px;
+      font-weight: 600;
+      color: #ccd6f6;
+      letter-spacing: 1px;
+    }
+
+    .page-title span {
+      color: #64ffda;
+    }
+
+    /* PODIUM */
+    .podium-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 40px;
+      margin: 80px auto 100px;
+      max-width: 1100px;
+      padding: 40px 20px;
+    }
+
+    .podium-place {
+      flex: 1;
+      text-align: center;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      max-width: 350px;
+    }
+
+    .podium-place:hover {
+      transform: translateY(-15px) scale(1.05);
+    }
+
+    .podium-place:hover .tree-container {
+      transform: scale(1.1);
+    }
+
+    .tree-container {
+      width: 150px;
+      height: 180px;
+      margin: 0 auto 30px;
+      position: relative;
+      transition: transform 0.4s ease;
+      animation: treeGlow 3s ease-in-out infinite;
+    }
+
+    .podium-place.first .tree-container {
+      width: 200px;
+      height: 240px;
+      animation: treeGlowGold 2s ease-in-out infinite;
+    }
+
+    @keyframes treeGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(100, 255, 218, 0.3));
+      }
+      50% {
+        filter: drop-shadow(0 0 25px rgba(100, 255, 218, 0.6));
+      }
+    }
+
+    @keyframes treeGlowGold {
+      0%, 100% {
+        filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+      }
+      50% {
+        filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.8));
+      }
+    }
+
+    .tree {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .tree-top {
+      width: 0;
+      height: 0;
+      border-left: 25px solid transparent;
+      border-right: 25px solid transparent;
+      border-bottom: 50px solid #2d5016;
+      position: relative;
+      z-index: 4;
+    }
+
+    .tree-middle-1 {
+      width: 0;
+      height: 0;
+      border-left: 35px solid transparent;
+      border-right: 35px solid transparent;
+      border-bottom: 60px solid #3a6b1e;
+      position: relative;
+      margin-top: -15px;
+      z-index: 3;
+    }
+
+    .tree-middle-2 {
+      width: 0;
+      height: 0;
+      border-left: 45px solid transparent;
+      border-right: 45px solid transparent;
+      border-bottom: 70px solid #2d5016;
+      position: relative;
+      margin-top: -15px;
+      z-index: 2;
+    }
+
+    .tree-bottom {
+      width: 0;
+      height: 0;
+      border-left: 55px solid transparent;
+      border-right: 55px solid transparent;
+      border-bottom: 80px solid #3a6b1e;
+      position: relative;
+      margin-top: -15px;
+      z-index: 1;
+    }
+
+    .tree-trunk {
+      width: 20px;
+      height: 40px;
+      background: linear-gradient(180deg, #5d4e37 0%, #4a3f2e 100%);
+      border-radius: 3px;
+      margin-top: -10px;
+    }
+
+    .tree-star {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      color: #ffd700;
+      animation: starTwinkle 1.5s ease-in-out infinite;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
+      50% {
+        opacity: 0.6;
+        transform: translateX(-50%) scale(1.2);
+      }
+    }
+
+    /* Ornaments */
+    .ornament {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: ornamentShine 2s ease-in-out infinite;
+    }
+
+    @keyframes ornamentShine {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    .ornament-1 { background: #ff4757; top: 35%; left: 30%; animation-delay: 0s; }
+    .ornament-2 { background: #ffd700; top: 45%; right: 25%; animation-delay: 0.5s; }
+    .ornament-3 { background: #1e90ff; top: 55%; left: 35%; animation-delay: 1s; }
+    .ornament-4 { background: #ff4757; top: 65%; right: 30%; animation-delay: 1.5s; }
+    .ornament-5 { background: #ffd700; top: 75%; left: 40%; animation-delay: 0.7s; }
+
+    /* First place special effects */
+    .podium-place.first .tree-top {
+      border-bottom-color: #ffd700;
+    }
+
+    .podium-place.first .tree-middle-1 {
+      border-bottom-color: #ffed4e;
+    }
+
+    .podium-place.first .tree-middle-2 {
+      border-bottom-color: #ffd700;
+    }
+
+    .podium-place.first .tree-bottom {
+      border-bottom-color: #ffed4e;
+    }
+
+    /* Second place */
+    .podium-place.second .tree-top,
+    .podium-place.second .tree-middle-2 {
+      border-bottom-color: #c0c0c0;
+    }
+
+    .podium-place.second .tree-middle-1,
+    .podium-place.second .tree-bottom {
+      border-bottom-color: #d3d3d3;
+    }
+
+    /* Third place */
+    .podium-place.third .tree-top,
+    .podium-place.third .tree-middle-2 {
+      border-bottom-color: #cd7f32;
+    }
+
+    .podium-place.third .tree-middle-1,
+    .podium-place.third .tree-bottom {
+      border-bottom-color: #e8b675;
+    }
+
+    .podium-stand {
+      background: rgba(20, 30, 50, 0.6);
+      border-radius: 16px 16px 0 0;
+      padding: 40px 30px;
+      border: 2px solid rgba(100, 255, 218, 0.2);
+      border-bottom: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .podium-stand::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.1), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .podium-place.first .podium-stand {
+      height: 350px;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.1) 0%, rgba(20, 30, 50, 0.6) 100%);
+      border-color: rgba(255, 215, 0, 0.4);
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+    }
+
+    .podium-place.second .podium-stand {
+      height: 280px;
+      background: linear-gradient(180deg, rgba(192, 192, 192, 0.1) 0%, rgba(20, 30, 50, 0.6) 100%);
+      border-color: rgba(192, 192, 192, 0.4);
+    }
+
+    .podium-place.third .podium-stand {
+      height: 240px;
+      background: linear-gradient(180deg, rgba(205, 127, 50, 0.1) 0%, rgba(20, 30, 50, 0.6) 100%);
+      border-color: rgba(205, 127, 50, 0.4);
+    }
+
+    .podium-rank {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(100, 255, 218, 0.2);
+      border: 2px solid #64ffda;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #64ffda;
+      animation: rankPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes rankPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.1); }
+    }
+
+    .podium-place.first .podium-rank {
+      background: rgba(255, 215, 0, 0.3);
+      border-color: #ffd700;
+      color: #ffd700;
+      width: 60px;
+      height: 60px;
+      font-size: 1.8rem;
+    }
+
+    .podium-place.second .podium-rank {
+      background: rgba(192, 192, 192, 0.3);
+      border-color: #c0c0c0;
+      color: #c0c0c0;
+    }
+
+    .podium-place.third .podium-rank {
+      background: rgba(205, 127, 50, 0.3);
+      border-color: #cd7f32;
+      color: #cd7f32;
+    }
+
+    .podium-region-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #ccd6f6;
+      margin-top: 50px;
+    }
+
+    .podium-place.first .podium-region-name {
+      font-size: 1.6rem;
+      color: #ffd700;
+    }
+
+    .podium-height {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #64ffda;
+    }
+
+    .podium-place.first .podium-height {
+      font-size: 3.5rem;
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .podium-trees {
+      color: rgba(204, 214, 246, 0.7);
+      font-size: 1.1rem;
+    }
+
+    /* REGIONS GRID */
+    .regions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .region-card {
+      background: rgba(20, 30, 50, 0.5);
+      border-radius: 12px;
+      padding: 28px;
+      border: 1px solid rgba(100, 255, 218, 0.15);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .region-card:hover {
+      border-color: rgba(100, 255, 218, 0.4);
+      background: rgba(20, 30, 50, 0.7);
+      transform: translateY(-3px);
+    }
+
+    .region-rank {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: rgba(100, 255, 218, 0.1);
+      border: 2px solid #64ffda;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #64ffda;
+    }
+
+    .region-name {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      padding-right: 60px;
+      color: #ccd6f6;
+    }
+
+    .region-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(100, 255, 218, 0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(100, 255, 218, 0.1);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: rgba(204, 214, 246, 0.7);
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #64ffda;
+    }
+
+    /* SWIPE SECTION */
+    .swipe-section {
+      display: none;
+    }
+
+    .swipe-section.active {
+      display: block;
+    }
+
+    .swipe-container {
+      max-width: 420px;
+      margin: 0 auto;
+      position: relative;
+      height: 800px;
+    }
+
+    .swipe-card-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .swipe-card {
+      position: absolute;
+      width: 100%;
+      background: rgba(20, 30, 50, 0.98);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(100, 255, 218, 0.2);
+      cursor: grab;
+      transition: transform 0.3s ease;
+      user-select: none;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .swipe-card:active {
+      cursor: grabbing;
+    }
+
+    .swipe-card-image {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .swipe-card-image::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to top, rgba(20, 30, 50, 0.9), transparent);
+    }
+
+    .tree-growth-indicator {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background: rgba(20, 30, 50, 0.95);
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(100, 255, 218, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .tree-icon {
+      font-size: 1.5rem;
+    }
+
+    .tree-height-text {
+      color: #64ffda;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .swipe-card-content {
+      padding: 28px;
+      background: rgba(20, 30, 50, 0.98);
+      overflow-y: auto;
+      max-height: 400px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .swipe-card-region {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #ccd6f6;
+    }
+
+    .swipe-card-stats {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .swipe-stat {
+      flex: 1;
+      background: rgba(100, 255, 218, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(100, 255, 218, 0.1);
+    }
+
+    .swipe-stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #64ffda;
+    }
+
+    .swipe-stat-label {
+      font-size: 0.85rem;
+      color: rgba(204, 214, 246, 0.6);
+      margin-top: 5px;
+    }
+
+    .swipe-user {
+      color: rgba(204, 214, 246, 0.7);
+      font-size: 0.95rem;
+    }
+
+    .swipe-actions {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .swipe-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: all 0.2s ease;
+      background: rgba(20, 30, 50, 0.8);
+    }
+
+    .swipe-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .swipe-btn.dislike {
+      border-color: #ff6b6b;
+      color: #ff6b6b;
+    }
+
+    .swipe-btn.dislike:hover {
+      background: rgba(255, 107, 107, 0.1);
+    }
+
+    .swipe-btn.like {
+      border-color: #51cf66;
+      color: #51cf66;
+    }
+
+    .swipe-btn.like:hover {
+      background: rgba(81, 207, 102, 0.1);
+    }
+
+    .swipe-indicator {
+      position: absolute;
+      top: 40px;
+      font-size: 3rem;
+      font-weight: 800;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      border: 3px solid;
+    }
+
+    .swipe-indicator.like-indicator {
+      left: 30px;
+      color: #51cf66;
+      border-color: #51cf66;
+      background: rgba(81, 207, 102, 0.1);
+      transform: rotate(-15deg);
+    }
+
+    .swipe-indicator.dislike-indicator {
+      right: 30px;
+      color: #ff6b6b;
+      border-color: #ff6b6b;
+      background: rgba(255, 107, 107, 0.1);
+      transform: rotate(15deg);
+    }
+
+    /* AI SECTION */
+    .ai-section {
+      display: none;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .ai-section.active {
+      display: block;
+    }
+
+    .ai-generator-card {
+      background: rgba(20, 30, 50, 0.5);
+      border-radius: 16px;
+      padding: 45px;
+      border: 1px solid rgba(100, 255, 218, 0.15);
+    }
+
+    .ai-generator-card h2 {
+      margin-bottom: 30px;
+      color: #ccd6f6;
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+
+    .ai-prompt-area {
+      width: 100%;
+      min-height: 140px;
+      padding: 18px;
+      background: rgba(10, 15, 30, 0.6);
+      border: 1px solid rgba(100, 255, 218, 0.2);
+      border-radius: 10px;
+      color: #ccd6f6;
+      font-size: 1rem;
+      font-family: 'Segoe UI', sans-serif;
+      resize: vertical;
+      transition: all 0.2s ease;
+      margin-bottom: 30px;
+    }
+
+    .ai-prompt-area:focus {
+      outline: none;
+      border-color: #64ffda;
+      background: rgba(10, 15, 30, 0.8);
+    }
+
+    .ai-prompt-area::placeholder {
+      color: rgba(204, 214, 246, 0.4);
+    }
+
+    .ai-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .ai-option {
+      background: rgba(10, 15, 30, 0.6);
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(100, 255, 218, 0.15);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .ai-option:hover {
+      background: rgba(100, 255, 218, 0.05);
+      border-color: rgba(100, 255, 218, 0.4);
+    }
+
+    .ai-option.selected {
+      background: rgba(100, 255, 218, 0.1);
+      border-color: #64ffda;
+      color: #64ffda;
+    }
+
+    .ai-result {
+      margin-top: 35px;
+      padding: 35px;
+      background: rgba(10, 15, 30, 0.6);
+      border-radius: 12px;
+      border: 1px dashed rgba(100, 255, 218, 0.2);
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .ai-loading {
+      display: none;
+      text-align: center;
+    }
+
+    .ai-loading.active {
+      display: block;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(100, 255, 218, 0.1);
+      border-top: 3px solid #64ffda;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* PROFILE SECTION */
+    .profile-section {
+      display: none;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .profile-section.active {
+      display: block;
+    }
+
+    .profile-card {
+      background: rgba(20, 30, 50, 0.5);
+      border-radius: 16px;
+      padding: 45px;
+      border: 1px solid rgba(100, 255, 218, 0.15);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(100, 255, 218, 0.15);
+    }
+
+    .profile-avatar-large {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .profile-info h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: #ccd6f6;
+    }
+
+    .profile-email {
+      color: rgba(204, 214, 246, 0.6);
+      font-size: 1rem;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .profile-stat-card {
+      background: rgba(100, 255, 218, 0.05);
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(100, 255, 218, 0.15);
+    }
+
+    .profile-stat-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #64ffda;
+    }
+
+    .profile-stat-label {
+      color: rgba(204, 214, 246, 0.6);
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      color: rgba(204, 214, 246, 0.8);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px;
+      background: rgba(10, 15, 30, 0.6);
+      border: 1px solid rgba(100, 255, 218, 0.2);
+      border-radius: 8px;
+      color: #ccd6f6;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #64ffda;
+      background: rgba(10, 15, 30, 0.8);
+    }
+
+    .btn-primary {
+      padding: 14px 35px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* UPLOAD SECTION */
+    .upload-section {
+      display: none;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .upload-section.active {
+      display: block;
+    }
+
+    .upload-card {
+      background: rgba(20, 30, 50, 0.5);
+      border-radius: 16px;
+      padding: 45px;
+      border: 1px solid rgba(100, 255, 218, 0.15);
+      text-align: center;
+    }
+
+    .upload-card h2 {
+      margin-bottom: 30px;
+      color: #ccd6f6;
+      font-weight: 600;
+      font-size: 1.6rem;
+    }
+
+    .upload-area {
+      border: 2px dashed rgba(100, 255, 218, 0.3);
+      border-radius: 12px;
+      padding: 60px;
+      margin: 30px 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: rgba(10, 15, 30, 0.4);
+    }
+
+    .upload-area:hover {
+      border-color: #64ffda;
+      background: rgba(100, 255, 218, 0.05);
+    }
+
+    .upload-area.has-file {
+      border-color: #51cf66;
+      background: rgba(81, 207, 102, 0.05);
+    }
+
+    .upload-text {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #ccd6f6;
+    }
+
+    .upload-hint {
+      color: rgba(204, 214, 246, 0.5);
+      font-size: 0.9rem;
+    }
+
+    .upload-preview {
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(100, 255, 218, 0.05);
+      border-radius: 8px;
+      display: none;
+    }
+
+    .upload-preview.active {
+      display: block;
+    }
+
+    .upload-preview-text {
+      color: #64ffda;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+
+    /* Photo Editor */
+    .photo-editor {
+      display: none;
+      margin-top: 30px;
+      padding: 30px;
+      background: rgba(10, 15, 30, 0.6);
+      border-radius: 12px;
+      border: 1px solid rgba(100, 255, 218, 0.2);
+    }
+
+    .photo-editor.active {
+      display: block;
+    }
+
+    .editor-canvas-container {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .editor-canvas {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .editor-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 12px;
+      background: rgba(100, 255, 218, 0.05);
+      border: 1px solid rgba(100, 255, 218, 0.2);
+      border-radius: 8px;
+      color: #ccd6f6;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .filter-btn:hover {
+      background: rgba(100, 255, 218, 0.1);
+      border-color: #64ffda;
+    }
+
+    .filter-btn.active {
+      background: rgba(100, 255, 218, 0.15);
+      border-color: #64ffda;
+      color: #64ffda;
+    }
+
+    .editor-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    /* Comments Section */
+    .comments-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(100, 255, 218, 0.1);
+    }
+
+    .comments-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #ccd6f6;
+    }
+
+    .comment-input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .comment-input {
+      flex: 1;
+      padding: 10px 15px;
+      background: rgba(10, 15, 30, 0.6);
+      border: 1px solid rgba(100, 255, 218, 0.2);
+      border-radius: 8px;
+      color: #ccd6f6;
+      font-size: 0.9rem;
+    }
+
+    .comment-input:focus {
+      outline: none;
+      border-color: #64ffda;
+    }
+
+    .comment-btn {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .comment-btn:hover {
+      opacity: 0.9;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(100, 255, 218, 0.3) transparent;
+    }
+
+    .comments-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .comments-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .comments-list::-webkit-scrollbar-thumb {
+      background: rgba(100, 255, 218, 0.3);
+      border-radius: 4px;
+    }
+
+    .comment-item {
+      background: rgba(100, 255, 218, 0.05);
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(100, 255, 218, 0.1);
+    }
+
+    .comment-author {
+      font-weight: 600;
+      color: #64ffda;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+
+    .comment-text {
+      color: rgba(204, 214, 246, 0.8);
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .comment-time {
+      color: rgba(204, 214, 246, 0.5);
+      font-size: 0.75rem;
+      margin-top: 5px;
+    }
+
+    /* RATINGS SECTION */
+    .ratings-section {
+      display: none;
+    }
+
+    .ratings-section.active {
+      display: block;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .logo {
+        font-size: 1.3rem;
+      }
+
+      .user-info {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .user-name {
+        display: none;
+      }
+
+      .notifications-container {
+        right: 10px;
+        left: 10px;
+        top: 70px;
+        max-width: none;
+      }
+
+      .notification {
+        padding: 12px 16px;
+      }
+
+      .notification-title {
+        font-size: 0.9rem;
+      }
+
+      .notification-message {
+        font-size: 0.8rem;
+      }
+
+      .nav-tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .nav-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-tab {
+        padding: 12px 20px;
+        font-size: 0.85rem;
+      }
+
+      .container {
+        padding: 20px 15px;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+      }
+
+      .page-title-icon {
+        font-size: 2rem;
+      }
+
+      /* Podium */
+      .podium-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin: 40px auto 50px;
+        padding: 20px 10px;
+      }
+
+      .podium-place {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .podium-place:hover {
+        transform: translateY(-5px) scale(1.02);
+      }
+
+      .tree-container {
+        width: 120px;
+        height: 150px;
+      }
+
+      .podium-place.first .tree-container {
+        width: 160px;
+        height: 200px;
+      }
+
+      .tree-top {
+        border-left: 20px solid transparent;
+        border-right: 20px solid transparent;
+        border-bottom: 40px solid #2d5016;
+      }
+
+      .tree-middle-1 {
+        border-left: 28px solid transparent;
+        border-right: 28px solid transparent;
+        border-bottom: 50px solid #3a6b1e;
+      }
+
+      .tree-middle-2 {
+        border-left: 36px solid transparent;
+        border-right: 36px solid transparent;
+        border-bottom: 60px solid #2d5016;
+      }
+
+      .tree-bottom {
+        border-left: 44px solid transparent;
+        border-right: 44px solid transparent;
+        border-bottom: 70px solid #3a6b1e;
+      }
+
+      .tree-trunk {
+        width: 16px;
+        height: 32px;
+      }
+
+      .tree-star {
+        font-size: 1.2rem;
+        top: -12px;
+      }
+
+      .podium-place.first .podium-stand,
+      .podium-place.second .podium-stand,
+      .podium-place.third .podium-stand {
+        height: 260px;
+        padding: 30px 20px;
+      }
+
+      .podium-rank {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3rem;
+      }
+
+      .podium-place.first .podium-rank {
+        width: 55px;
+        height: 55px;
+        font-size: 1.6rem;
+      }
+
+      .podium-region-name {
+        font-size: 1.2rem;
+        margin-top: 45px;
+      }
+
+      .podium-place.first .podium-region-name {
+        font-size: 1.4rem;
+      }
+
+      .podium-height {
+        font-size: 2.5rem;
+      }
+
+      .podium-place.first .podium-height {
+        font-size: 2.8rem;
+      }
+
+      .podium-trees {
+        font-size: 1rem;
+      }
+
+      /* Regions Grid */
+      .regions-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .region-card {
+        padding: 20px;
+      }
+
+      .region-name {
+        font-size: 1.2rem;
+      }
+
+      /* Swipe Section */
+      .swipe-container {
+        max-width: 100%;
+        height: auto;
+        min-height: 600px;
+      }
+
+      .swipe-card {
+        width: 100%;
+      }
+
+      .swipe-card-image {
+        height: 350px;
+      }
+
+      .tree-growth-indicator {
+        bottom: 10px;
+        right: 10px;
+        padding: 8px 12px;
+      }
+
+      .tree-icon {
+        font-size: 1.3rem;
+      }
+
+      .tree-height-text {
+        font-size: 1rem;
+      }
+
+      .swipe-card-content {
+        padding: 20px;
+      }
+
+      .swipe-card-region {
+        font-size: 1.3rem;
+      }
+
+      .swipe-card-stats {
+        flex-direction: row;
+        gap: 10px;
+      }
+
+      .swipe-stat {
+        padding: 12px;
+      }
+
+      .swipe-stat-value {
+        font-size: 1.5rem;
+      }
+
+      .swipe-actions {
+        margin-top: 25px;
+        gap: 20px;
+      }
+
+      .swipe-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 1.3rem;
+      }
+
+      .swipe-indicator {
+        font-size: 2.5rem;
+        padding: 8px 20px;
+        top: 30px;
+      }
+
+      .swipe-indicator.like-indicator {
+        left: 20px;
+      }
+
+      .swipe-indicator.dislike-indicator {
+        right: 20px;
+      }
+
+      /* Comments */
+      .comments-section {
+        margin-top: 15px;
+        padding-top: 15px;
+      }
+
+      .comments-title {
+        font-size: 1rem;
+      }
+
+      .comment-input {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+      }
+
+      .comment-btn {
+        padding: 8px 16px;
+      }
+
+      .comments-list {
+        max-height: 150px;
+      }
+
+      /* AI Section */
+      .ai-generator-card {
+        padding: 30px 20px;
+      }
+
+      .ai-generator-card h2 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+      }
+
+      .ai-prompt-area {
+        min-height: 120px;
+        padding: 15px;
+        font-size: 0.95rem;
+      }
+
+      .ai-options {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .ai-option {
+        padding: 15px 10px;
+        font-size: 0.85rem;
+      }
+
+      .ai-result {
+        padding: 25px 15px;
+        min-height: 300px;
+      }
+
+      .btn-primary {
+        padding: 12px 28px;
+        font-size: 0.95rem;
+      }
+
+      /* Profile Section */
+      .profile-card {
+        padding: 30px 20px;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .profile-avatar-large {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+      }
+
+      .profile-info h2 {
+        font-size: 1.5rem;
+      }
+
+      .profile-stats {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .profile-stat-value {
+        font-size: 2rem;
+      }
+
+      /* Upload Section */
+      .upload-card {
+        padding: 30px 20px;
+      }
+
+      .upload-card h2 {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+      }
+
+      .upload-area {
+        padding: 40px 20px;
+        margin: 20px 0;
+      }
+
+      .upload-text {
+        font-size: 1rem;
+      }
+
+      .upload-hint {
+        font-size: 0.85rem;
+      }
+
+      /* Photo Editor */
+      .photo-editor {
+        padding: 20px;
+        margin-top: 20px;
+      }
+
+      .photo-editor h3 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+      }
+
+      .photo-editor h4 {
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+      }
+
+      .editor-canvas {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .editor-filters {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .filter-btn {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+      }
+
+      .editor-actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .editor-actions .btn-primary {
+        width: 100%;
+      }
+
+      /* Form Elements */
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        font-size: 0.9rem;
+      }
+
+      .form-input {
+        padding: 12px;
+        font-size: 16px;
+      }
+
+      .comment-input {
+        font-size: 16px;
+        padding: 10px 14px;
+      }
+
+      .ai-prompt-area {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+      }
+
+      .page-title {
+        font-size: 1.3rem;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .podium-container {
+        gap: 20px;
+        margin: 30px auto 40px;
+      }
+
+      .tree-container {
+        width: 100px;
+        height: 130px;
+      }
+
+      .podium-place.first .tree-container {
+        width: 140px;
+        height: 170px;
+      }
+
+      .tree-top {
+        border-left: 18px solid transparent;
+        border-right: 18px solid transparent;
+        border-bottom: 35px solid #2d5016;
+      }
+
+      .tree-middle-1 {
+        border-left: 25px solid transparent;
+        border-right: 25px solid transparent;
+        border-bottom: 45px solid #3a6b1e;
+      }
+
+      .tree-middle-2 {
+        border-left: 32px solid transparent;
+        border-right: 32px solid transparent;
+        border-bottom: 55px solid #2d5016;
+      }
+
+      .tree-bottom {
+        border-left: 40px solid transparent;
+        border-right: 40px solid transparent;
+        border-bottom: 65px solid #3a6b1e;
+      }
+
+      .tree-trunk {
+        width: 14px;
+        height: 28px;
+      }
+
+      .tree-star {
+        font-size: 1rem;
+        top: -10px;
+      }
+
+      .ornament {
+        width: 6px;
+        height: 6px;
+      }
+
+      .podium-stand {
+        padding: 25px 15px;
+      }
+
+      .podium-region-name {
+        font-size: 1.1rem;
+      }
+
+      .podium-place.first .podium-region-name {
+        font-size: 1.2rem;
+      }
+
+      .podium-height {
+        font-size: 2rem;
+      }
+
+      .podium-place.first .podium-height {
+        font-size: 2.3rem;
+      }
+
+      .swipe-card-image {
+        height: 300px;
+      }
+
+      .swipe-card-region {
+        font-size: 1.2rem;
+      }
+
+      .ai-options {
+        grid-template-columns: 1fr;
+      }
+
+      .editor-filters {
+        grid-template-columns: 1fr;
+      }
+
+      .swipe-actions {
+        gap: 15px;
+      }
+
+      .swipe-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Landscape orientation fixes */
+    @media (max-height: 600px) and (orientation: landscape) {
+      .swipe-container {
+        height: auto;
+      }
+
+      .swipe-card-image {
+        height: 250px;
+      }
+
+      .comments-list {
+        max-height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Notifications Container -->
+  <div class="notifications-container" id="notificationsContainer"></div>
+
+  <header class="header">
+    <div class="logo">CYBER TREE</div>
+    <div class="user-info">
+      <div class="user-avatar">М</div>
+      <span class="user-name">Matvey</span>
+      <button class="logout-btn" onclick="logout()">Выход</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-section="ratings">Рейтинг</button>
+    <button class="nav-tab" data-section="swipe">Лента</button>
+    <button class="nav-tab" data-section="ai">AI Генератор</button>
+    <button class="nav-tab" data-section="profile">Профиль</button>
+    <button class="nav-tab" data-section="upload">Загрузить</button>
+  </nav>
+
+  <div class="container">
+    <section id="ratings" class="ratings-section active">
+      <h1 class="page-title">Рейтинг регионов по <span>высоте деревьев</span></h1>
+      <h1 class="page-title">Моя профессия – ИТ</span></h1>
+
+      <div class="podium-container">
+        <div class="podium-place second" onclick="goToRegionPhotos('Пермский край')">
+          <div class="tree-container">
+            <div class="tree">
+              <div class="tree-star">★</div>
+              <div class="tree-top"></div>
+              <div class="tree-middle-1"></div>
+              <div class="tree-middle-2"></div>
+              <div class="tree-bottom"></div>
+              <div class="tree-trunk"></div>
+              <div class="ornament ornament-1"></div>
+              <div class="ornament ornament-2"></div>
+              <div class="ornament ornament-3"></div>
+              <div class="ornament ornament-4"></div>
+              <div class="ornament ornament-5"></div>
+            </div>
+          </div>
+          <div class="podium-stand">
+            <div class="podium-rank">#2</div>
+            <div class="podium-region-name">Пермский край</div>
+            <div class="podium-height">29 м</div>
+            <div class="podium-trees">156 деревьев</div>
+          </div>
+        </div>
+
+        <div class="podium-place first" onclick="goToRegionPhotos('Санкт-Петербург')">
+          <div class="tree-container">
+            <div class="tree">
+              <div class="tree-star">★</div>
+              <div class="tree-top"></div>
+              <div class="tree-middle-1"></div>
+              <div class="tree-middle-2"></div>
+              <div class="tree-bottom"></div>
+              <div class="tree-trunk"></div>
+              <div class="ornament ornament-1"></div>
+              <div class="ornament ornament-2"></div>
+              <div class="ornament ornament-3"></div>
+              <div class="ornament ornament-4"></div>
+              <div class="ornament ornament-5"></div>
+            </div>
+          </div>
+          <div class="podium-stand">
+            <div class="podium-rank">#1</div>
+            <div class="podium-region-name">Санкт-Петербург</div>
+            <div class="podium-height">30 м</div>
+            <div class="podium-trees">201 дерево</div>
+          </div>
+        </div>
+
+        <div class="podium-place third" onclick="goToRegionPhotos('Республика Башкортостан')">
+          <div class="tree-container">
+            <div class="tree">
+              <div class="tree-star">★</div>
+              <div class="tree-top"></div>
+              <div class="tree-middle-1"></div>
+              <div class="tree-middle-2"></div>
+              <div class="tree-bottom"></div>
+              <div class="tree-trunk"></div>
+              <div class="ornament ornament-1"></div>
+              <div class="ornament ornament-2"></div>
+              <div class="ornament ornament-3"></div>
+              <div class="ornament ornament-4"></div>
+              <div class="ornament ornament-5"></div>
+            </div>
+          </div>
+          <div class="podium-stand">
+            <div class="podium-rank">#3</div>
+            <div class="podium-region-name">Республика Башкортостан</div>
+            <div class="podium-height">28 м</div>
+            <div class="podium-trees">143 дерева</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="regions-grid" id="regionsGrid"></div>
+    </section>
+
+    <section id="swipe" class="swipe-section">
+      <h1 class="page-title">Лента <span>фотографий</span></h1>
+
+      <div class="swipe-container">
+        <div class="swipe-card-stack" id="swipeStack"></div>
+
+        <div class="swipe-actions">
+          <button class="swipe-btn dislike" onclick="swipeCard('left')">✕</button>
+          <button class="swipe-btn like" onclick="swipeCard('right')">♥</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai" class="ai-section">
+      <h1 class="page-title">AI <span>Генератор изображений</span></h1>
+
+      <div class="ai-generator-card">
+        <h2>Фантазируй, желательно на Английском;)</h2>
+
+        <textarea
+          class="ai-prompt-area"
+          id="aiPrompt"
+          placeholder="Например: Высокая новогодняя ёлка, украшенная золотыми шарами и гирляндами, стоящая на заснеженной площади..."
+        ></textarea>
+
+        <h2 style="font-size: 1.2rem;">Выберите стиль</h2>
+        <div class="ai-options">
+          <div class="ai-option selected" data-style="realistic">Реалистичный</div>
+          <div class="ai-option" data-style="artistic">Художественный</div>
+          <div class="ai-option" data-style="cartoon">Мультяшный</div>
+          <div class="ai-option" data-style="winter">Зимний</div>
+        </div>
+
+        <button class="btn-primary" onclick="generateAI()" id="generateBtn" style="width: 100%;">
+          Сгенерировать изображение
+        </button>
+
+        <div class="ai-result" id="aiResult">
+          <div style="color: rgba(204, 214, 246, 0.4); font-size: 1.1rem;">Здесь появится ваше изображение</div>
+        </div>
+
+        <div class="ai-loading" id="aiLoading">
+          <div class="spinner"></div>
+          <div style="color: #64ffda;">Генерация изображения...</div>
+          <div style="color: rgba(204, 214, 246, 0.5); margin-top: 10px; font-size: 0.9rem;">Это может занять несколько секунд</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile" class="profile-section">
+      <h1 class="page-title">Мой <span>профиль</span></h1>
+
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="profile-avatar-large">М</div>
+          <div class="profile-info">
+            <h2>Matvey</h2>
+            <p class="profile-email">lumix3567@mail.ru</p>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="profile-stat-card">
+            <div class="profile-stat-value">2</div>
+            <div class="profile-stat-label">Загружено фото</div>
+          </div>
+          <div class="profile-stat-card">
+            <div class="profile-stat-value">15</div>
+            <div class="profile-stat-label">Лайков получено</div>
+          </div>
+          <div class="profile-stat-card">
+            <div class="profile-stat-value">Москва</div>
+            <div class="profile-stat-label">Регион</div>
+          </div>
+        </div>
+
+        <form>
+          <div class="form-group">
+            <label>Имя пользователя</label>
+            <input type="text" class="form-input" value="Matvey" readonly>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" class="form-input" value="lumix3567@mail.ru" readonly>
+          </div>
+          <div class="form-group">
+            <label>Регион</label>
+            <input type="text" class="form-input" value="Москва и Московская область" readonly>
+          </div>
+          <button type="button" class="btn-primary" onclick="showNotification('info', 'Информация', 'Функция редактирования будет доступна позже!')">Редактировать профиль</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="upload" class="upload-section">
+      <h1 class="page-title">Загрузить <span>фото дерева</span></h1>
+
+      <div class="upload-card">
+        <h2>Поделитесь фотографией</h2>
+
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+          <div class="upload-text">Нажмите или перетащите файл</div>
+          <div class="upload-hint">Поддерживаются форматы: JPG, PNG (макс. 10 МБ)</div>
+        </div>
+        <div class="upload-preview" id="uploadPreview">
+          <div class="upload-preview-text" id="uploadPreviewText"></div>
+        </div>
+        <input type="file" id="fileInput" style="display: none" accept="image/*">
+
+        <!-- Photo Editor -->
+        <div class="photo-editor" id="photoEditor">
+          <h3 style="margin-bottom: 20px; color: #ccd6f6; font-size: 1.2rem;">Редактор фото</h3>
+
+          <div class="editor-canvas-container">
+            <canvas id="editorCanvas" class="editor-canvas"></canvas>
+          </div>
+
+          <h4 style="margin-bottom: 15px; color: rgba(204, 214, 246, 0.8); font-size: 1rem;">Выберите фильтр</h4>
+          <div class="editor-filters">
+            <button class="filter-btn active" onclick="applyFilter('none')">Оригинал</button>
+            <button class="filter-btn" onclick="applyFilter('vintage')">Винтаж</button>
+            <button class="filter-btn" onclick="applyFilter('cold')">Холодный</button>
+            <button class="filter-btn" onclick="applyFilter('warm')">Теплый</button>
+            <button class="filter-btn" onclick="applyFilter('sepia')">Сепия</button>
+            <button class="filter-btn" onclick="applyFilter('grayscale')">ЧБ</button>
+            <button class="filter-btn" onclick="applyFilter('contrast')">Контраст</button>
+            <button class="filter-btn" onclick="applyFilter('bright')">Яркость</button>
+          </div>
+
+          <div class="editor-actions">
+            <button class="btn-primary" onclick="resetEditor()" style="background: rgba(255, 107, 107, 0.2); border: 1px solid #ff6b6b; color: #ff6b6b;">
+              Отменить
+            </button>
+            <button class="btn-primary" onclick="saveEditedPhoto()">
+              Применить
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group" style="text-align: left; margin-top: 30px;">
+          <label>Выберите регион</label>
+          <select class="form-input" id="regionSelect">
+            <option>Москва и Московская область</option>
+            <option>Санкт-Петербург</option>
+            <option>Свердловская область</option>
+            <option>Новосибирская область</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" onclick="uploadPhoto()">Загрузить фото</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const regions = [
+      { rank: 1, name: 'Санкт-Петербург', height: 30, trees: 201 },
+      { rank: 2, name: 'Пермский край', height: 29, trees: 156 },
+      { rank: 3, name: 'Республика Башкортостан', height: 28, trees: 143 },
+      { rank: 4, name: 'Алтайский край', height: 28, trees: 138 },
+      { rank: 5, name: 'Томская область', height: 28, trees: 125 },
+      { rank: 6, name: 'Свердловская область', height: 28, trees: 189 },
+      { rank: 7, name: 'Иркутская область', height: 27, trees: 112 },
+      { rank: 8, name: 'Республика Татарстан', height: 27, trees: 167 },
+      { rank: 9, name: 'Красноярский край', height: 27, trees: 145 },
+      { rank: 10, name: 'Кемеровская область', height: 27, trees: 98 },
+      { rank: 11, name: 'Новосибирская область', height: 26, trees: 134 },
+      { rank: 12, name: 'Самарская область', height: 26, trees: 121 },
+      { rank: 13, name: 'Тюменская область', height: 26, trees: 87 },
+      { rank: 14, name: 'Омская область', height: 26, trees: 93 },
+      { rank: 15, name: 'Челябинская область', height: 25, trees: 156 },
+      { rank: 16, name: 'Саратовская область', height: 25, trees: 102 },
+      { rank: 17, name: 'Хабаровский край', height: 25, trees: 76 },
+      { rank: 18, name: 'Московская область', height: 25, trees: 234 },
+      { rank: 19, name: 'Нижегородская область', height: 24, trees: 145 },
+      { rank: 20, name: 'Воронежская область', height: 24, trees: 118 },
+      { rank: 21, name: 'Приморский край', height: 24, trees: 89 },
+      { rank: 22, name: 'Ростовская область', height: 23, trees: 132 }
+    ];
+
+    const photos = [
+      { user: 'Matvey', region: 'Москва', height: 25, likes: 8, imageUrl: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=800', comments: [
+        { author: 'Anna', text: 'Красивое дерево!', time: '5 мин назад' },
+        { author: 'Igor', text: 'Супер фото', time: '10 мин назад' }
+      ]},
+      { user: 'Riliya', region: 'Санкт-Петербург', height: 30, likes: 12, imageUrl: 'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=800', comments: [
+        { author: 'Olga', text: 'Очень высокое!', time: '3 мин назад' }
+      ]},
+      { user: 'Alexey', region: 'Пермский край', height: 29, likes: 15, imageUrl: 'https://images.unsplash.com/photo-1544099858-75feeb84fd08?w=800', comments: [
+        { author: 'Dmitry', text: 'Впечатляет', time: '8 мин назад' },
+        { author: 'Maria', text: 'Классное дерево', time: '15 мин назад' }
+      ]},
+      { user: 'Maria', region: 'Свердловская область', height: 28, likes: 10, imageUrl: 'https://images.unsplash.com/photo-1543373014-cfe4f4bc1cdf?w=800', comments: []},
+      { user: 'Dmitry', region: 'Новосибирская область', height: 26, likes: 7, imageUrl: 'https://images.unsplash.com/photo-1512567975799-19219aaad2e7?w=800', comments: [
+        { author: 'Sergey', text: 'Отличный ракурс', time: '20 мин назад' }
+      ]}
+    ];
+
+    let currentPhotoIndex = 0;
+    let selectedStyle = 'realistic';
+    let selectedFile = null;
+    let originalImage = null;
+    let currentFilter = 'none';
+    let canvas, ctx;
+
+    // Snowflakes
+    function createSnowflakes() {
+      const snowflakesCount = 50;
+      for (let i = 0; i < snowflakesCount; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.innerHTML = '❄';
+        snowflake.style.left = Math.random() * 100 + '%';
+        snowflake.style.animationDuration = (Math.random() * 3 + 7) + 's';
+        snowflake.style.animationDelay = Math.random() * 5 + 's';
+        snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        snowflake.style.opacity = Math.random() * 0.6 + 0.2;
+        document.body.appendChild(snowflake);
+      }
+    }
+    createSnowflakes();
+
+    // Notification System
+    function showNotification(type, title, message) {
+      const container = document.getElementById('notificationsContainer');
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+
+      const icons = {
+        success: '✓',
+        error: '✕',
+        info: 'ℹ'
+      };
+
+      notification.innerHTML = `
+        <div class="notification-icon">${icons[type]}</div>
+        <div class="notification-content">
+          <div class="notification-title">${title}</div>
+          <div class="notification-message">${message}</div>
+        </div>
+        <button class="notification-close" onclick="this.parentElement.remove()">×</button>
+      `;
+
+      container.appendChild(notification);
+
+      setTimeout(() => {
+        notification.remove();
+      }, 5000);
+    }
+
+    // Render regions
+    const grid = document.getElementById('regionsGrid');
+    regions.slice(3).forEach(region => {
+      const card = document.createElement('div');
+      card.className = 'region-card';
+      card.innerHTML = `
+        <div class="region-rank">${region.rank}</div>
+        <h3 class="region-name">${region.name}</h3>
+        <div class="region-stats">
+          <div class="stat-item">
+            <span class="stat-label">Высота главного дерева</span>
+            <span class="stat-value">${region.height} м</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Initialize swipe cards
+    function initSwipeCards() {
+      const stack = document.getElementById('swipeStack');
+      stack.innerHTML = '';
+
+      photos.forEach((photo, index) => {
+        const card = document.createElement('div');
+        card.className = 'swipe-card';
+        card.style.zIndex = photos.length - index;
+
+        const treeGrowth = (photo.likes + photo.comments.length) * 10;
+
+        const commentsHTML = photo.comments.map(c => `
+          <div class="comment-item">
+            <div class="comment-author">${c.author}</div>
+            <div class="comment-text">${c.text}</div>
+            <div class="comment-time">${c.time}</div>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="swipe-indicator like-indicator">LIKE</div>
+          <div class="swipe-indicator dislike-indicator">NOPE</div>
+          <div class="swipe-card-image" style="background-image: url('${photo.imageUrl}')">
+            <div class="tree-growth-indicator">
+              <span class="tree-icon">🌲</span>
+              <span class="tree-height-text">${treeGrowth}м</span>
+            </div>
+          </div>
+          <div class="swipe-card-content">
+            <div class="swipe-card-region">${photo.region}</div>
+            <div class="swipe-card-stats">
+              <div class="swipe-stat">
+                <div class="swipe-stat-value">${photo.likes}</div>
+                <div class="swipe-stat-label">Лайков</div>
+              </div>
+              <div class="swipe-stat">
+                <div class="swipe-stat-value">${photo.comments.length}</div>
+                <div class="swipe-stat-label">Комментариев</div>
+              </div>
+            </div>
+            <div class="swipe-user">Фото от ${photo.user}</div>
+
+            <div class="comments-section">
+              <div class="comments-title">Комментарии (${photo.comments.length})</div>
+              <div class="comment-input-container">
+                <input type="text" class="comment-input" placeholder="Написать комментарий..." id="commentInput${index}">
+                <button class="comment-btn" onclick="addComment(${index})">→</button>
+              </div>
+              <div class="comments-list">
+                ${commentsHTML || '<div style="text-align: center; color: rgba(204, 214, 246, 0.5); padding: 20px; font-size: 0.9rem;">Пока нет комментариев</div>'}
+              </div>
+            </div>
+          </div>
+        `;
+
+        let startX, currentX;
+
+        const handleStart = (e) => {
+          if (index !== currentPhotoIndex) return;
+          startX = e.type === 'mousedown' ? e.clientX : e.touches[0].clientX;
+          card.style.cursor = 'grabbing';
+        };
+
+        const handleMove = (e) => {
+          if (startX === undefined) return;
+          currentX = e.type === 'mousemove' ? e.clientX : e.touches[0].clientX;
+          const deltaX = currentX - startX;
+          card.style.transform = `translate(${deltaX}px, 0) rotate(${deltaX * 0.05}deg)`;
+
+          const likeIndicator = card.querySelector('.like-indicator');
+          const dislikeIndicator = card.querySelector('.dislike-indicator');
+
+          if (deltaX > 50) {
+            likeIndicator.style.opacity = Math.min(deltaX / 100, 1);
+            dislikeIndicator.style.opacity = 0;
+          } else if (deltaX < -50) {
+            dislikeIndicator.style.opacity = Math.min(Math.abs(deltaX) / 100, 1);
+            likeIndicator.style.opacity = 0;
+          } else {
+            likeIndicator.style.opacity = 0;
+            dislikeIndicator.style.opacity = 0;
+          }
+        };
+
+        const handleEnd = () => {
+          if (startX === undefined) return;
+          card.style.cursor = 'grab';
+          const deltaX = currentX - startX;
+
+          if (Math.abs(deltaX) > 100) {
+            const isLike = deltaX > 0;
+            card.style.transition = 'transform 0.4s ease';
+            card.style.transform = `translate(${deltaX > 0 ? 1000 : -1000}px, 0) rotate(${deltaX > 0 ? 45 : -45}deg)`;
+
+            if (isLike) {
+              showNotification('success', 'Лайк!', `Вам понравилось дерево из ${photo.region}`);
+            }
+
+            setTimeout(() => {
+              card.remove();
+              currentPhotoIndex++;
+              if (currentPhotoIndex >= photos.length) {
+                stack.innerHTML = `
+                  <div style="text-align: center; padding: 80px 20px;">
+                    <div style="font-size: 1.5rem; margin-bottom: 20px; color: #ccd6f6;">Вы просмотрели все фото</div>
+                    <button class="btn-primary" onclick="resetSwipe()">Начать заново</button>
+                  </div>
+                `;
+              }
+            }, 400);
+          } else {
+            card.style.transition = 'transform 0.3s ease';
+            card.style.transform = '';
+            card.querySelector('.like-indicator').style.opacity = 0;
+            card.querySelector('.dislike-indicator').style.opacity = 0;
+          }
+
+          startX = undefined;
+          document.removeEventListener('mousemove', handleMove);
+          document.removeEventListener('mouseup', handleEnd);
+          document.removeEventListener('touchmove', handleMove);
+          document.removeEventListener('touchend', handleEnd);
+        };
+
+        card.addEventListener('mousedown', handleStart);
+        card.addEventListener('touchstart', handleStart, { passive: true });
+
+        card.addEventListener('mousemove', (e) => {
+          if (startX !== undefined) {
+            handleMove(e);
+          }
+        });
+
+        card.addEventListener('touchmove', (e) => {
+          if (startX !== undefined) {
+            handleMove(e);
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseup', handleEnd);
+        document.addEventListener('touchend', handleEnd);
+
+        stack.appendChild(card);
+      });
+    }
+
+    function swipeCard(direction) {
+      if (currentPhotoIndex >= photos.length) return;
+
+      const card = document.querySelector('.swipe-card');
+      if (!card) return;
+
+      const photo = photos[currentPhotoIndex];
+      const isLike = direction === 'right';
+
+      card.style.transition = 'transform 0.4s ease';
+      card.style.transform = `translate(${direction === 'right' ? 1000 : -1000}px, 0) rotate(${direction === 'right' ? 45 : -45}deg)`;
+
+      if (isLike) {
+        showNotification('success', 'Лайк!', `Вам понравилось дерево из ${photo.region}`);
+      }
+
+      setTimeout(() => {
+        card.remove();
+        currentPhotoIndex++;
+        if (currentPhotoIndex >= photos.length) {
+          document.getElementById('swipeStack').innerHTML = `
+            <div style="text-align: center; padding: 80px 20px;">
+              <div style="font-size: 1.5rem; margin-bottom: 20px; color: #ccd6f6;">Вы просмотрели все фото</div>
+              <button class="btn-primary" onclick="resetSwipe()">Начать заново</button>
+            </div>
+          `;
+        }
+      }, 400);
+    }
+
+    function resetSwipe() {
+      currentPhotoIndex = 0;
+      initSwipeCards();
+      showNotification('info', 'Обновлено', 'Лента фотографий обновлена');
+    }
+
+    // Go to region photos
+    function goToRegionPhotos(regionName) {
+      // Filter photos by region
+      const regionPhotos = photos.filter(p => p.region === regionName);
+
+      if (regionPhotos.length === 0) {
+        showNotification('info', 'Информация', `Пока нет фотографий из региона: ${regionName}`);
+        return;
+      }
+
+      // Switch to swipe section
+      document.querySelectorAll('.ratings-section, .swipe-section, .ai-section, .profile-section, .upload-section').forEach(s => {
+        s.classList.remove('active');
+      });
+
+      document.getElementById('swipe').classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.querySelector('[data-section="swipe"]').classList.add('active');
+
+      // Initialize cards with filtered photos
+      currentPhotoIndex = 0;
+      initSwipeCards();
+
+      showNotification('success', 'Альбом открыт', `Просмотр фотографий из региона: ${regionName}`);
+    }
+
+    // Navigation
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const section = tab.dataset.section;
+
+        document.querySelectorAll('.ratings-section, .swipe-section, .ai-section, .profile-section, .upload-section').forEach(s => {
+          s.classList.remove('active');
+        });
+
+        document.getElementById(section).classList.add('active');
+
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        if (section === 'swipe' && currentPhotoIndex === 0) {
+          initSwipeCards();
+        }
+      });
+    });
+
+    // AI Options
+    document.querySelectorAll('.ai-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.ai-option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        selectedStyle = opt.dataset.style;
+      });
+    });
+
+    // AI Generator
+    async function generateAI() {
+      const prompt = document.getElementById('aiPrompt').value.trim();
+
+      if (!prompt) {
+        showNotification('error', 'Ошибка', 'Пожалуйста, опишите изображение!');
+        return;
+      }
+
+      const resultDiv = document.getElementById('aiResult');
+      const loadingDiv = document.getElementById('aiLoading');
+      const generateBtn = document.getElementById('generateBtn');
+
+      resultDiv.style.display = 'none';
+      loadingDiv.classList.add('active');
+      generateBtn.disabled = true;
+      generateBtn.textContent = 'Генерация...';
+
+      try {
+        // Создаем улучшенный промпт с учетом стиля
+        let enhancedPrompt = prompt;
+
+        if (selectedStyle === 'realistic') {
+          enhancedPrompt += ', photorealistic, high quality, detailed, 4k';
+        } else if (selectedStyle === 'artistic') {
+          enhancedPrompt += ', artistic, oil painting style, beautiful colors';
+        } else if (selectedStyle === 'cartoon') {
+          enhancedPrompt += ', cartoon style, animated, colorful, cute';
+        } else if (selectedStyle === 'winter') {
+          enhancedPrompt += ', winter scene, snow, cold atmosphere, magical';
+        }
+
+        // Используем Pollinations.ai - самый простой бесплатный API
+        const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(enhancedPrompt)}?width=1024&height=1024&seed=${Date.now()}`;
+
+        // Предзагружаем изображение
+        const img = new Image();
+        img.onload = () => {
+          resultDiv.style.display = 'flex';
+          resultDiv.innerHTML = `
+            <div style="max-width: 100%; text-align: center;">
+              <h3 style="margin-bottom: 20px; color: #64ffda;">Изображение сгенерировано!</h3>
+              <img src="${imageUrl}" alt="Generated image" style="max-width: 100%; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);">
+              <div style="margin-top: 20px; padding: 15px; background: rgba(100, 255, 218, 0.05); border-radius: 10px; border: 1px solid rgba(100, 255, 218, 0.15);">
+                <strong style="color: #64ffda;">Промпт:</strong> <span style="color: rgba(204, 214, 246, 0.8);">${prompt}</span>
+              </div>
+              <div style="margin-top: 15px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="downloadImage('${imageUrl}')">
+                  Скачать изображение
+                </button>
+                <button class="btn-primary" onclick="generateAI()" style="background: rgba(100, 255, 218, 0.2);">
+                  Создать новое
+                </button>
+              </div>
+            </div>
+          `;
+
+          showNotification('success', 'Готово!', 'Изображение успешно сгенерировано');
+        };
+
+        img.onerror = () => {
+          throw new Error('Не удалось загрузить изображение');
+        };
+
+        img.src = imageUrl;
+
+      } catch (error) {
+        console.error('Error:', error);
+        resultDiv.style.display = 'flex';
+        resultDiv.innerHTML = `
+          <div style="text-align: center;">
+            <div style="color: #ff6b6b; font-size: 1.2rem; margin-bottom: 10px;">Ошибка генерации</div>
+            <div style="color: rgba(204, 214, 246, 0.5);">Попробуйте ещё раз</div>
+          </div>
+        `;
+        showNotification('error', 'Ошибка', 'Не удалось сгенерировать изображение');
+      } finally {
+        loadingDiv.classList.remove('active');
+        generateBtn.disabled = false;
+        generateBtn.textContent = 'Сгенерировать изображение';
+      }
+    }
+
+    // Функция для скачивания изображения
+    function downloadImage(imageUrl) {
+      fetch(imageUrl)
+        .then(response => response.blob())
+        .then(blob => {
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `cyber-tree-${Date.now()}.png`;
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(url);
+          document.body.removeChild(a);
+          showNotification('success', 'Скачано!', 'Изображение сохранено на ваше устройство');
+        })
+        .catch(error => {
+          console.error('Download error:', error);
+          showNotification('error', 'Ошибка', 'Не удалось скачать изображение');
+        });
+    }
+
+    // File Upload
+    const fileInput = document.getElementById('fileInput');
+    const uploadArea = document.getElementById('uploadArea');
+    const uploadPreview = document.getElementById('uploadPreview');
+    const uploadPreviewText = document.getElementById('uploadPreviewText');
+
+    fileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        selectedFile = file;
+        const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+        uploadArea.classList.add('has-file');
+        uploadPreview.classList.add('active');
+        uploadPreviewText.textContent = `Выбран файл: ${file.name} (${sizeMB} МБ)`;
+        showNotification('success', 'Файл выбран', `${file.name} готов к редактированию`);
+
+        // Open photo editor
+        initPhotoEditor(file);
+      }
+    });
+
+    // Drag and drop
+    uploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = '#64ffda';
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+      uploadArea.style.borderColor = '';
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadArea.style.borderColor = '';
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        fileInput.files = e.dataTransfer.files;
+        selectedFile = file;
+        const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+        uploadArea.classList.add('has-file');
+        uploadPreview.classList.add('active');
+        uploadPreviewText.textContent = `Выбран файл: ${file.name} (${sizeMB} МБ)`;
+        showNotification('success', 'Файл выбран', `${file.name} готов к редактированию`);
+
+        // Open photo editor
+        initPhotoEditor(file);
+      } else {
+        showNotification('error', 'Ошибка', 'Пожалуйста, выберите изображение');
+      }
+    });
+
+    function uploadPhoto() {
+      if (!selectedFile) {
+        showNotification('error', 'Ошибка', 'Пожалуйста, выберите файл для загрузки');
+        return;
+      }
+
+      const region = document.getElementById('regionSelect').value;
+
+      showNotification('success', 'Загружено!', `Фото успешно загружено для региона: ${region}`);
+
+      // Reset
+      selectedFile = null;
+      fileInput.value = '';
+      uploadArea.classList.remove('has-file');
+      uploadPreview.classList.remove('active');
+      uploadPreviewText.textContent = '';
+      document.getElementById('photoEditor').classList.remove('active');
+    }
+
+    // Add Comment Function
+    function addComment(photoIndex) {
+      const input = document.getElementById(`commentInput${photoIndex}`);
+      const commentText = input.value.trim();
+
+      if (!commentText) {
+        showNotification('error', 'Ошибка', 'Комментарий не может быть пустым');
+        return;
+      }
+
+      photos[photoIndex].comments.push({
+        author: 'Matvey',
+        text: commentText,
+        time: 'только что'
+      });
+
+      showNotification('success', 'Комментарий добавлен', 'Дерево выросло от вашего комментария!');
+
+      // Refresh the card to show new comment and updated tree height
+      initSwipeCards();
+    }
+
+    // Photo Editor Functions
+    function initPhotoEditor(file) {
+      canvas = document.getElementById('editorCanvas');
+      ctx = canvas.getContext('2d');
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Set canvas size
+          const maxWidth = 600;
+          const scale = maxWidth / img.width;
+          canvas.width = maxWidth;
+          canvas.height = img.height * scale;
+
+          originalImage = img;
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          document.getElementById('photoEditor').classList.add('active');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyFilter(filterName) {
+      if (!originalImage) return;
+
+      currentFilter = filterName;
+
+      // Clear canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(originalImage, 0, 0, canvas.width, canvas.height);
+
+      // Get image data
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+
+      // Apply filters
+      switch(filterName) {
+        case 'vintage':
+          for (let i = 0; i < data.length; i += 4) {
+            data[i] = data[i] * 1.2;     // R
+            data[i+1] = data[i+1] * 1.1; // G
+            data[i+2] = data[i+2] * 0.8; // B
+          }
+          break;
+
+        case 'cold':
+          for (let i = 0; i < data.length; i += 4) {
+            data[i] = data[i] * 0.8;     // R
+            data[i+1] = data[i+1] * 1.0; // G
+            data[i+2] = data[i+2] * 1.3; // B
+          }
+          break;
+
+        case 'warm':
+          for (let i = 0; i < data.length; i += 4) {
+            data[i] = data[i] * 1.3;     // R
+            data[i+1] = data[i+1] * 1.1; // G
+            data[i+2] = data[i+2] * 0.8; // B
+          }
+          break;
+
+        case 'sepia':
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i+1], b = data[i+2];
+            data[i] = Math.min(255, (r * 0.393) + (g * 0.769) + (b * 0.189));
+            data[i+1] = Math.min(255, (r * 0.349) + (g * 0.686) + (b * 0.168));
+            data[i+2] = Math.min(255, (r * 0.272) + (g * 0.534) + (b * 0.131));
+          }
+          break;
+
+        case 'grayscale':
+          for (let i = 0; i < data.length; i += 4) {
+            const avg = (data[i] + data[i+1] + data[i+2]) / 3;
+            data[i] = data[i+1] = data[i+2] = avg;
+          }
+          break;
+
+        case 'contrast':
+          const factor = 1.5;
+          for (let i = 0; i < data.length; i += 4) {
+            data[i] = Math.min(255, ((data[i] - 128) * factor) + 128);
+            data[i+1] = Math.min(255, ((data[i+1] - 128) * factor) + 128);
+            data[i+2] = Math.min(255, ((data[i+2] - 128) * factor) + 128);
+          }
+          break;
+
+        case 'bright':
+          const brightness = 30;
+          for (let i = 0; i < data.length; i += 4) {
+            data[i] = Math.min(255, data[i] + brightness);
+            data[i+1] = Math.min(255, data[i+1] + brightness);
+            data[i+2] = Math.min(255, data[i+2] + brightness);
+          }
+          break;
+      }
+
+      if (filterName !== 'none') {
+        ctx.putImageData(imageData, 0, 0);
+      }
+
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function resetEditor() {
+      document.getElementById('photoEditor').classList.remove('active');
+      currentFilter = 'none';
+      showNotification('info', 'Отменено', 'Редактирование отменено');
+    }
+
+    function saveEditedPhoto() {
+      canvas.toBlob(blob => {
+        selectedFile = new File([blob], selectedFile.name, { type: 'image/png' });
+        showNotification('success', 'Сохранено', 'Фильтр применен к фото');
+        document.getElementById('photoEditor').classList.remove('active');
+      });
+    }
+
+    function logout() {
+      if (confirm('Вы уверены, что хотите выйти?')) {
+        showNotification('info', 'Выход', 'До скорой встречи!');
+        setTimeout(() => {
+          // Redirect logic here
+        }, 1000);
+      }
+    }
+  </script>
 </body>
 </html>
